@@ -8,7 +8,7 @@ while True:
     #Captura frame a frame
     ok, frame = video_capture.read()
     imagem_cinza = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    deteccoes = detector_face.detectMultiScale(imagem_cinza)
+    deteccoes = detector_face.detectMultiScale(imagem_cinza, minSize=(100, 100))
 
     #Desenha o retangulo
     for (x, y, w, h) in deteccoes:
